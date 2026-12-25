@@ -1,0 +1,3 @@
+{{define "page"}}{{template "apptop" .}}<div class="tools"><p class="note">Pictures in order, with a line for each. Every save makes a new version.</p>{{if .C.Can "editor"}}<a class="btn" href="/app/new-guide">New guide</a>{{end}}</div>
+{{if .Guides}}<div class="sheet">{{range .Guides}}<a href="/app/guides/{{.id}}" class="card2"><span class="crop">{{if .cover}}<img src="/app/pictures/{{.cover}}/thumb" alt="" loading="lazy">{{else}}<span class="nopic">No picture</span>{{end}}</span><b>{{.title}}</b><small>{{.steps}} steps, version {{.n}} · {{.writer}} · {{if .B "team"}}Team{{else}}Only you{{end}}</small></a>{{end}}</div>{{else}}<div class="card empty">No guides yet.</div>{{end}}
+{{template "append" .}}{{end}}

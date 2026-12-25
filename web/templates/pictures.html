@@ -1,0 +1,4 @@
+{{define "page"}}{{template "apptop" .}}<div class="tools"><nav class="tabs" aria-label="Show"><a href="/app/pictures"{{if not .Show}} aria-current="page"{{end}}>All I can see</a><a href="?show=mine"{{if eq .Show "mine"}} aria-current="page"{{end}}>Mine</a><a href="?show=team"{{if eq .Show "team"}} aria-current="page"{{end}}>Team</a></nav>{{if .C.Can "editor"}}<a class="btn" href="/app/take">Take a picture</a>{{end}}</div>
+{{if .Shots}}{{template "sheet" .Shots}}{{else}}<div class="card empty">No pictures here yet.{{if .C.Can "editor"}} <a href="/app/take">Take the first one</a>.{{end}}</div>{{end}}
+<div class="row">{{if gt .Page 1}}<a class="btn small ghost" href="?show={{.Show}}&page={{.Prev}}">Previous</a>{{end}}{{if .More}}<a class="btn small ghost" href="?show={{.Show}}&page={{.Next}}">Next</a>{{end}}<small>{{.Total}} total</small></div>
+{{template "append" .}}{{end}}
