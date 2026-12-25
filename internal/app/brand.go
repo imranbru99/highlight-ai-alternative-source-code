@@ -32,7 +32,9 @@ var Brand = platform.Brand{
 	Nav: []platform.NavItem{
 		{Href: "/app/take", Label: "Take a picture", Icon: "layers", Min: "editor"}, {Href: "/app/pictures", Label: "Pictures", Icon: "file", Min: "viewer"}, {Href: "/app/guides", Label: "Guides", Icon: "list", Min: "viewer"}, {Href: "/app/reports", Label: "Reports", Icon: "help", Min: "viewer"}, {Href: "/app/collections", Label: "Collections", Icon: "folder", Min: "viewer"}, {Href: "/app/find", Label: "Search", Icon: "search", Min: "viewer"}, {Href: "/app/shares", Label: "Links", Icon: "share", Min: "viewer"}, {Href: "/app/rules", Label: "Keep and delete", Icon: "clock", Min: "viewer"},
 	},
-	Metrics:   map[string]string{"pictures": "pictures", "asks": "questions"},
+	Metrics: map[string]string{"pictures": "pictures", "asks": "questions"},
+	Post: platform.Post{Title: "Cover it before you send it", Summary: "A picture of a screen often says more than you meant.",
+		Body: "The error message is in the middle. Around it are the name of a customer, the subject of a private mail and the tab of your bank.\n\nBefore you send a picture, look at the four edges first and at the middle last. Cut away everything that does not explain the problem. Cover what remains with a solid block. Blurred text can sometimes be read again, a solid block cannot.\n\nCropmark removes covered areas from the picture itself. Set an end date as well, because most pictures are useful for a week."},
 	About:     []string{"Printers put crop marks around a sheet to say which part is the picture and which part gets cut away. A screen needs the same marks.", "We think a picture of a screen should show one thing, hide the rest for good, and not stay around longer than somebody needs it."},
 	DocsIntro: "Send pictures from your own scripts, and read the pictures, guides, reports and collections that your team can see.",
 }
